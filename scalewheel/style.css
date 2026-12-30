@@ -1,0 +1,74 @@
+/* The colours of the app's Classic theme. */
+:root {
+  color-scheme: light dark;
+  --background: #fafafa;
+  --text: #171717;
+  --secondary: #525252;
+  --accent: #1f5fbf;
+  --hairline: rgb(23 23 23 / 0.15);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141415;
+    --text: #ededed;
+    --secondary: #adadb2;
+    --accent: #86b4f5;
+    --hairline: rgb(237 237 237 / 0.16);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+header, main, footer {
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+header img { width: 40px; height: 40px; border-radius: 9px; }
+header strong { font-weight: 500; }
+
+nav { margin-left: auto; display: flex; gap: 20px; }
+nav a { padding: 10px 0; color: var(--secondary); text-decoration: none; }
+nav a[aria-current] { color: var(--text); box-shadow: inset 0 -2px var(--accent); }
+
+main { padding-top: 48px; padding-bottom: 64px; }
+
+h1, h2 { font-family: ui-serif, "New York", Georgia, serif; font-weight: 400; text-wrap: balance; }
+h1 { margin: 0 0 12px; font-size: 40px; line-height: 1.1; }
+h2 { margin: 40px 0 8px; font-size: 24px; line-height: 1.25; }
+
+p { margin: 0 0 12px; color: var(--secondary); text-wrap: pretty; }
+.lead { color: var(--text); font-size: 19px; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+footer {
+  padding-top: 20px;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--hairline);
+  color: var(--secondary);
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 34px; }
+  nav { gap: 16px; }
+}
